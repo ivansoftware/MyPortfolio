@@ -1,11 +1,12 @@
 import { useState, useEffect } from 'react';
 
 const navLinks = [
-  { label: 'Home',     id: 'home' },
-  { label: 'About',    id: 'about' },
-  { label: 'Projects', id: 'projects' },
-  { label: 'Skills',   id: 'skills' },
-  { label: 'Contact',  id: 'contact' },
+  { label: 'Home',         id: 'home' },
+  { label: 'About',        id: 'about' },
+  { label: 'Projects',     id: 'projects' },
+  { label: 'Skills',       id: 'skills' },
+  { label: 'Certificates', id: 'certificates' },
+  { label: 'Contact',      id: 'contact' },
 ];
 
 export default function Navbar() {

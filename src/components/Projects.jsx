@@ -5,93 +5,61 @@ import ProjectModal from './ProjectModal';
 import img1 from '../assets/image/project/project1.png';
 import img2 from '../assets/image/project/project2.png';
 import img3 from '../assets/image/project/project3.png';
-import img4 from '../assets/image/project/project4.png';
-import img5 from '../assets/image/project/project5.png';
 
 const projects = [
   {
     id: 1,
-    title: 'Intune Dashboard',
-    subtitle: 'Endpoint & Identity Management',
+    title: 'TaskFlow Web',
+    subtitle: 'SaaS Style Task Management',
     description:
-      'A comprehensive endpoint & identity management dashboard with device monitoring, compliance tracking, and deployment status visualization.',
+      'A modern SaaS-style Kanban task board with full drag-and-drop support, card editing, and local persistence.',
     image: img1,
-    tags: ['HTML', 'CSS', 'JavaScript'],
+    tags: ['React', 'TypeScript', 'TailwindCSS', 'dnd-kit'],
+    githubUrl: 'https://github.com/ivansoftware/TaskFlow-Web-',
     features: [
-      'Device platform analytics with interactive charts',
-      'Real-time compliance status monitoring',
-      'Policy deployment tracking & management',
-      'Recent device activity feed',
+      'Interactive Kanban board with drag-and-drop columns',
+      'Task card creation, editing, and deletion',
+      'Local storage persistence for offline use',
+      'Responsive design styled with Tailwind CSS',
     ],
   },
   {
     id: 2,
-    title: 'Facilio Dashboard',
-    subtitle: 'Maintenance & Facilities Management',
+    title: 'ZenList',
+    subtitle: 'Clean Aesthetic To-Do List',
     description:
-      'An AI-powered maintenance & facilities management platform featuring IoT monitoring, predictive maintenance, and energy consumption analytics.',
+      'A minimalist, clean to-do app with a clutter-free design, dark mode, categories, and custom transition animations.',
     image: img2,
-    tags: ['HTML', 'CSS', 'JavaScript'],
+    tags: ['React', 'JavaScript', 'CSS Modules'],
+    githubUrl: 'https://github.com/ivansoftware/ZenList-',
     features: [
-      'Work order status visualization',
-      'IoT alert system with real-time notifications',
-      'Predictive maintenance risk scoring',
-      'Energy consumption trend charts',
+      'Minimalist design with light and dark mode support',
+      'Smooth task transition and completion animations',
+      'Task category filters with custom colors',
+      'Responsive layout optimized for mobile and desktop',
     ],
   },
   {
     id: 3,
-    title: 'MiniOrange MDM',
-    subtitle: 'Mobile Device Security & Management',
+    title: 'SyncTask',
+    subtitle: 'Professional Team Collaboration Dashboard',
     description:
-      'A mobile device security & management dashboard with platform analytics, compliance monitoring, and security policy management.',
+      'A professional enterprise-grade team collaboration dashboard featuring real-time task syncing, milestones, and project analytics.',
     image: img3,
-    tags: ['HTML', 'CSS', 'JavaScript'],
+    tags: ['Next.js', 'React', 'MongoDB', 'Express'],
+    githubUrl: 'https://github.com/ivansoftware/SyncTask1',
     features: [
-      'Multi-platform device enrollment tracking',
-      'Compliance status bar visualization',
-      'Security policy toggle management',
-      'Recent device activity monitoring',
-    ],
-  },
-  {
-    id: 4,
-    title: 'Mitratech Perform',
-    subtitle: 'HR & Compliance Management',
-    description:
-      'An HR & compliance management dashboard with performance tracking, absence overview, upcoming reviews, and compliance audit tools.',
-    image: img4,
-    tags: ['HTML', 'CSS', 'JavaScript'],
-    features: [
-      'Employee performance trend charts',
-      'Absence overview with category breakdown',
-      'Upcoming review scheduling system',
-      'Compliance & audit status tracking',
-    ],
-  },
-  {
-    id: 5,
-    title: 'Zluri Dashboard',
-    subtitle: 'SaaS Governance & Access Management',
-    description:
-      'An identity intelligence & SaaS governance platform with spend analytics, orphaned account detection, and automated offboarding workflows.',
-    image: img5,
-    tags: ['HTML', 'CSS', 'JavaScript'],
-    features: [
-      'Application category distribution analytics',
-      'Monthly spend overview trend charts',
-      'User access risk assessment',
-      'Automated offboarding workflow management',
+      'Interactive project analytics and progress charts',
+      'Real-time task synchronization for team members',
+      'Milestones tracking and task prioritization',
+      'Detailed activity logs and project status updates',
     ],
   },
 ];
 
 export default function Projects() {
   const [ref, isVisible] = useScrollAnimation();
-  const [showAll, setShowAll] = useState(false);
   const [selectedProject, setSelectedProject] = useState(null);
-
-  const displayed = showAll ? projects : projects.slice(0, 3);
 
   return (
     <>
@@ -114,27 +82,11 @@ export default function Projects() {
                 Some Things I've Built
               </h2>
             </div>
-
-            <button
-              onClick={() => setShowAll(!showAll)}
-              className="group inline-flex items-center gap-2 text-sm font-semibold text-neutral-900 hover:text-neutral-600 transition-colors duration-300 shrink-0"
-            >
-              {showAll ? 'Show Less' : 'View All Projects'}
-              <svg
-                className={`w-4 h-4 transition-transform duration-300 ${showAll ? 'rotate-180' : 'group-hover:translate-x-1'}`}
-                fill="none" stroke="currentColor" viewBox="0 0 24 24"
-              >
-                {showAll
-                  ? <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 15l7-7 7 7" />
-                  : <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                }
-              </svg>
-            </button>
           </div>
 
           {/* ── Project grid ── */}
           <div className={`grid sm:grid-cols-2 lg:grid-cols-3 gap-7 stagger ${isVisible ? 'visible' : ''}`}>
-            {displayed.map((project) => (
+            {projects.map((project) => (
               <button
                 key={project.id}
                 onClick={() => setSelectedProject(project)}
